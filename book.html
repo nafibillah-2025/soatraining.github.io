@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Select an SOA security guard training course and available class date.">
+  <title>Book a Class | SOA</title>
+  <style>
+    :root{--red:#b91c1c;--dark:#111827;--muted:#6b7280;--line:#e5e7eb;--light:#f8fafc;--white:#fff;--green:#166534}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--dark);line-height:1.5}
+    a{text-decoration:none;color:inherit}.container{width:min(960px,92%);margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line)} nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900}.mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),#7f1d1d);color:#fff}.small{font-size:.78rem;color:var(--muted);display:block}
+    .back{font-weight:800;color:var(--red)}
+    main{padding:60px 0 80px}.intro{text-align:center;max-width:720px;margin:0 auto 34px}.intro h1{font-size:clamp(2.2rem,5vw,3.5rem);margin:0 0 10px}.intro p{color:var(--muted)}
+    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:14px 16px;margin:0 auto 26px;max-width:760px;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:28px}.course{background:#fff;border:2px solid transparent;border-radius:20px;padding:28px;box-shadow:0 12px 30px rgba(15,23,42,.07);cursor:pointer}.course:hover,.course.selected{border-color:var(--red)}
+    .course input{accent-color:var(--red)}.course h2{margin:14px 0 5px}.price{font-size:2.6rem;font-weight:900;color:var(--red);margin:14px 0}.course p{color:var(--muted)}
+    form{background:#fff;border-radius:22px;padding:30px;box-shadow:0 12px 30px rgba(15,23,42,.07)}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.full{grid-column:1/-1}
+    label{display:block;font-weight:800;margin-bottom:7px}input,select,textarea{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}textarea{min-height:110px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:3px solid rgba(185,28,28,.15);border-color:var(--red)}
+    button{width:100%;border:0;border-radius:12px;padding:15px 20px;background:var(--red);color:#fff;font-weight:900;font-size:1rem;cursor:pointer}button:hover{background:#7f1d1d}button:disabled{background:#9ca3af;cursor:not-allowed}
+    .status{margin-top:14px;text-align:center;color:var(--muted);font-size:.9rem}.success{display:none;background:#ecfdf5;border:1px solid #a7f3d0;color:var(--green);padding:16px;border-radius:12px;margin-top:18px;font-weight:700}
+    footer{text-align:center;color:var(--muted);padding:28px}
+    @media(max-width:700px){.grid,.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.course{padding:23px}}
+  </style>
+</head>
+<body>
+<header><nav class="container"><a class="brand" href="index.html"><span class="mark">SOA</span><span>Security Officers Association<span class="small">Professional Security Training</span></span></a><a class="back" href="index.html">← Home</a></nav></header>
+<main class="container">
+  <div class="intro"><h1>Book Your SOA Class</h1><p>Choose a course, review the price and select an available class date. Payment will be added after the registration structure is finalized.</p></div>
+  <div class="notice">The booking page is being prepared. Send SOA your exact upcoming class dates so they can be activated below.</div>
+
+  <section class="grid" aria-label="Available courses">
+    <label class="course selected" id="packageCard"><input type="radio" name="courseCard" value="Security Guard License Package" checked> <strong>Select course</strong><h2>Security Guard License Package</h2><div class="price">$288</div><p>Includes the 8-Hour Pre-Assignment and 16-Hour On-the-Job Training courses.</p></label>
+    <label class="course" id="annualCard"><input type="radio" name="courseCard" value="8-Hour Annual In-Service"> <strong>Select course</strong><h2>8-Hour Annual In-Service</h2><div class="price">$65</div><p>Annual in-service training for currently licensed New York security guards.</p></label>
+  </section>
+
+  <form id="bookingForm">
+    <div class="form-grid">
+      <div class="full"><label for="course">Selected course</label><select id="course" name="course" required><option value="Security Guard License Package">Security Guard License Package — $288</option><option value="8-Hour Annual In-Service">8-Hour Annual In-Service — $65</option></select></div>
+      <div class="full"><label for="classDate">Class date</label><select id="classDate" name="classDate" required disabled><option value="">Class dates have not been added yet</option></select></div>
+      <div><label for="name">Full legal name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+      <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="format">Preferred format</label><select id="format" name="format"><option>In person</option><option>Online</option><option>Either</option></select></div>
+      <div class="full"><label for="notes">Questions or notes</label><textarea id="notes" name="notes"></textarea></div>
+      <div class="full"><button type="submit" disabled>Continue Registration — Dates Required</button><p class="status">No Social Security number or sensitive documents are collected on this public page.</p></div>
+    </div>
+    <div class="success" id="success">Your class selection has been recorded on this device. The secure submission system still needs to be connected before public registrations can be accepted.</div>
+  </form>
+</main>
+<footer>© <span id="year"></span> SOA Security Officers Association</footer>
+<script>
+  const courseSelect=document.getElementById('course');
+  const cards=[...document.querySelectorAll('.course')];
+  document.querySelectorAll('input[name="courseCard"]').forEach(radio=>radio.addEventListener('change',e=>{
+    courseSelect.value=e.target.value;
+    cards.forEach(card=>card.classList.toggle('selected',card.contains(e.target)));
+  }));
+  courseSelect.addEventListener('change',()=>{
+    document.querySelector(`input[name="courseCard"][value="${courseSelect.value}"]`).click();
+  });
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
